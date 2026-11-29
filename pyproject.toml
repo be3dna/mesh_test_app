@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mesh-benchmark"
+version = "0.1.0"
+description = "Application echo experiments over Reticulum mesh networks"
+requires-python = ">=3.11"
+dependencies = ["rns>=1.6.1,<2", "psutil>=5.9,<8"]
+
+[project.optional-dependencies]
+test = ["pytest>=7,<10"]
+
+[project.scripts]
+mesh-benchmark = "main:main"
+
+[tool.setuptools]
+py-modules = ["main", "config", "protocol", "benchmark", "metrics", "monitor", "storage"]
+packages = ["transports"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+markers = ["integration: opt-in RNS exchange over TCP loopback"]

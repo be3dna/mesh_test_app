@@ -1,0 +1,29 @@
+[application]
+node_id = "node-01"
+results_dir = "./results"
+log_level = "INFO"
+
+[transport]
+type = "reticulum"
+
+[reticulum]
+config_dir = "~/.reticulum"
+identity_path = "./identity"
+app_name = "meshbenchmark"
+announce_interval_sec = 60
+connect_timeout_sec = 60
+
+[benchmark]
+interval_sec = 10
+timeout_sec = 30
+payload_size = 32
+count = 100
+shutdown_grace_sec = 30
+
+[monitoring]
+enabled = true
+interval_sec = 5
+
+[statistics]
+save_interval_sec = 30
+flush_interval_sec = 1

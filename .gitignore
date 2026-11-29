@@ -1,0 +1,12 @@
+.venv/
+.tmp/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+results/
+identity
+identity.lock
+identity.tmp
+*.identity
+*.identity.lock
