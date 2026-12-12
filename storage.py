@@ -74,9 +74,14 @@ class Storage:
             os.fsync(stream.fileno())
         os.replace(temporary, target)
 
-    def flush(self) -> None:
+    def flush(self, *, sync: bool = False) -> None:
         for stream in self.files:
             stream.flush()
+            if sync:
+                # ``flush`` only moves data to the kernel.  Sync the file so
+                # that a process termination or host failure cannot discard
+                # the newest packet/system rows still held by the OS.
+                os.fsync(stream.fileno())
 
     def close(self) -> None:
         for stream in self.files:

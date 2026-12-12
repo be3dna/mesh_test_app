@@ -242,7 +242,7 @@ class Benchmark:
                 str(self.session_id), self.config.application.node_id, self.pending
             ),
         )
-        self.storage.flush()
+        self.storage.flush(sync=True)
 
     async def _periodic(self) -> None:
         next_save = asyncio.get_running_loop().time()
@@ -253,7 +253,10 @@ class Benchmark:
                     asyncio.get_running_loop().time()
                     + self.config.statistics.save_interval_sec
                 )
-            self.storage.flush()
+            # Keep CSV data durable between summary snapshots as well.  The
+            # final save handles SIGINT/SIGTERM, while this bounds data loss
+            # for an abrupt process or host termination to one flush period.
+            self.storage.flush(sync=True)
             await asyncio.sleep(self.config.statistics.flush_interval_sec)
 
     async def _monitor(self) -> None:

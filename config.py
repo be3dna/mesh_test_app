@@ -40,7 +40,7 @@ class Monitoring:
 
 @dataclass
 class Statistics:
-    save_interval_sec: float = 30.0
+    save_interval_sec: float = 300.0
     flush_interval_sec: float = 1.0
 
 

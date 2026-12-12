@@ -25,5 +25,5 @@ enabled = true
 interval_sec = 5
 
 [statistics]
-save_interval_sec = 30
+save_interval_sec = 300
 flush_interval_sec = 1

@@ -1,6 +1,7 @@
 import csv
 import json
 
+import storage as storage_module
 from storage import Storage
 
 
@@ -24,3 +25,18 @@ def test_sessions_are_distinct(tmp_path):
     assert first.path != second.path
     first.close()
     second.close()
+
+
+def test_sync_flush_fsyncs_incremental_files(tmp_path, monkeypatch):
+    storage = Storage(str(tmp_path), "test")
+    fsync_calls = []
+    monkeypatch.setattr(
+        storage_module.os,
+        "fsync",
+        lambda descriptor: fsync_calls.append(descriptor),
+    )
+
+    storage.flush(sync=True)
+
+    assert len(fsync_calls) == 2
+    storage.close()
