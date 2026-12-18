@@ -4,6 +4,23 @@
 # Usage: ./install.sh [node-id] [config-path]
 set -Eeuo pipefail
 
+# Keep an interactive terminal open long enough to show why installation
+# failed. This is especially useful when the script is launched from a file
+# manager, where the terminal would otherwise disappear immediately.
+pause_after_error() {
+    local status=$?
+    if [[ -t 0 ]]; then
+        if (( status != 0 )); then
+            printf '\nInstallation failed (exit code %d). Press Enter to close this terminal.\n' "$status" >&2
+        else
+            printf '\nFinished. Press Enter to close this terminal.\n'
+        fi
+        read -r || true
+    fi
+    return "$status"
+}
+trap pause_after_error EXIT
+
 SERVICE=meshbenchmark-server
 NODE_ID="${1:-node-01}"
 PROJECT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)"
