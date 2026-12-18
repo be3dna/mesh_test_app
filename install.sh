@@ -55,6 +55,9 @@ if [[ "$CONFIG" != /* ]]; then CONFIG="$PROJECT_DIR/$CONFIG"; fi
     die "Config not found: $CONFIG. Create or configure it before installation."
 CONFIG="$(realpath -- "$CONFIG")"
 
+# RNS uses a separate ConfigObj file, not the application's TOML file.
+RNS_CONFIG="$RUN_HOME/.reticulum/config"
+
 # Restrict characters inserted in systemd directives to prevent expansion and
 # ambiguous escaping. Ordinary Linux paths and node names are supported.
 for value in "$PROJECT_DIR" "$CONFIG" "$RUN_HOME"; do
@@ -77,6 +80,20 @@ else
     # psutil may need a native build on ARMv6. Do not accidentally reuse a
     # cross-compiler setting such as CC=arm-linux-gnueabihf-gcc.
     env -u CC -u CXX "$VENV/bin/python" -m pip install "$PROJECT_DIR"
+fi
+
+# Create the default RNS config automatically. Radio parameters are deliberately
+# not guessed: add an RNode/TCP interface to this file for the target hardware.
+if [[ ! -f "$RNS_CONFIG" ]]; then
+    install -d -m 0700 "$RUN_HOME/.reticulum"
+    cat > "$RNS_CONFIG" <<'RNSCONFIG'
+[reticulum]
+  share_instance = Yes
+  enable_transport = No
+RNSCONFIG
+    chmod 0600 "$RNS_CONFIG"
+    printf 'Created default Reticulum config: %s\n' "$RNS_CONFIG"
+    printf 'Add your RNode or TCP interface there before starting measurements.\n'
 fi
 
 # The Debian dialout group grants access to serial RNode devices (USB/UART)
