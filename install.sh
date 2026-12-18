@@ -67,14 +67,16 @@ done
 printf 'Installing %s for %s in %s\n' "$SERVICE" "$RUN_USER" "$PROJECT_DIR"
 sudo -v
 sudo apt-get update
-sudo apt-get install -y python3 python3-venv
+sudo apt-get install -y gcc python3 python3-dev python3-venv
 
 # Do not change the active Python environment of the operating system.
 python3 -m venv "$VENV"
 if [[ -f "$PROJECT_DIR/requirements.txt" ]]; then
-    "$VENV/bin/python" -m pip install -r "$PROJECT_DIR/requirements.txt"
+    env -u CC -u CXX "$VENV/bin/python" -m pip install -r "$PROJECT_DIR/requirements.txt"
 else
-    "$VENV/bin/python" -m pip install "$PROJECT_DIR"
+    # psutil may need a native build on ARMv6. Do not accidentally reuse a
+    # cross-compiler setting such as CC=arm-linux-gnueabihf-gcc.
+    env -u CC -u CXX "$VENV/bin/python" -m pip install "$PROJECT_DIR"
 fi
 
 # The Debian dialout group grants access to serial RNode devices (USB/UART)
