@@ -14,6 +14,6 @@
     # Радиопараметры LoRa
     frequency = 867200000
     bandwidth = 125000
-    txpower = 1
+    txpower = 7
     spreadingfactor = 8
     codingrate = 5
