@@ -1,14 +1,14 @@
 [application]
 node_id = "node-01"
-results_dir = "./results"
+results_dir = "/mnt/d503/Projects/mesh-tests/results"
 log_level = "INFO"
 
 [transport]
 type = "reticulum"
 
 [reticulum]
-config_dir = "~/.reticulum"
-identity_path = "./identity"
+config_dir = "/mnt/d503/Projects/mesh-tests/reticulum"
+identity_path = "/mnt/d503/Projects/mesh-tests/identity"
 app_name = "meshbenchmark"
 announce_interval_sec = 60
 connect_timeout_sec = 60

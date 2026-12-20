@@ -1,0 +1,19 @@
+# Основной конфиг Reticulum для этой ноды.
+# Меняйте радиопараметры только в секции [[RNode LoRa]].
+
+[reticulum]
+  share_instance = Yes
+  enable_transport = No
+
+[interfaces]
+  [[RNode LoRa]]
+    type = RNodeInterface
+    enabled = Yes
+    port = /dev/ttyUSB0
+
+    # Радиопараметры LoRa
+    frequency = 867200000
+    bandwidth = 125000
+    txpower = 1
+    spreadingfactor = 8
+    codingrate = 5
